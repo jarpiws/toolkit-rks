@@ -5,6 +5,7 @@
 import hashlib
 import os
 
+# Menentukan folder tempat file .py ini berada
 FOLDER_SKRIP = os.path.dirname(os.path.abspath(__file__))
 
 def path_berkas(nama_berkas):
@@ -16,7 +17,7 @@ def hitung_sha256(lokasi_berkas):
         data = f.read()
     return hashlib.sha256(data).hexdigest()[:16]
 
-# Soal 3
+# Soal 3: Menangani berkas yang tidak ada saat memuat data (ports.txt)
 def muat_ports(nama_berkas="ports.txt"):
     daftar_port = []
     lokasi = path_berkas(nama_berkas)
@@ -30,7 +31,7 @@ def muat_ports(nama_berkas="ports.txt"):
         print(f"{nama_berkas} tidak ada, mulai dengan data kosong.")
     return daftar_port
 
-# Soal 1
+# Soal 1: Fungsi baru untuk cek integritas berkas
 def cek_integritas_berkas():
     nama_berkas = input("Nama berkas: ").strip()
     lokasi_berkas = path_berkas(nama_berkas)
