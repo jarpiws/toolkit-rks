@@ -18,6 +18,7 @@ def hitung_sha256(lokasi_berkas):
     return hashlib.sha256(data).hexdigest()[:16]
 
 # Soal 3: Menangani berkas yang tidak ada saat memuat data (ports.txt)
+# selesai pekan x
 def muat_ports(nama_berkas="ports.txt"):
     daftar_port = []
     lokasi = path_berkas(nama_berkas)
